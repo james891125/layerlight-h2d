@@ -1,0 +1,104 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="348" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" ResizeMode="NoResize" Topmost="True" Title="層光 · H2D 桌面監看"
+        FontFamily="Segoe UI, Microsoft JhengHei UI" Foreground="#253C32" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="FontFamily" Value="Segoe UI, Microsoft JhengHei UI"/>
+      <Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="#344D40"/>
+      <Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="8,4"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="hit" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="5">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="hit" Property="Background" Value="#DBE3D5"/></Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter TargetName="hit" Property="Background" Value="#C9D5C4"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid x:Name="Layout">
+  <Border x:Name="Card" Margin="7" Background="#F6F5ED" BorderBrush="#ADB9A9" BorderThickness="1" CornerRadius="13">
+    <StackPanel>
+      <Grid x:Name="TitleBar" Height="47" Background="Transparent" Margin="11,0,5,0">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Border Width="26" Height="26" Background="#2D493A" CornerRadius="7">
+            <Viewbox Margin="5"><Canvas Width="24" Height="24">
+              <Path Data="M2,9 L12,4 L22,9 L12,14 Z" Fill="#FFC29B"/>
+              <Path Data="M2,13 L12,18 L22,13 M2,17 L12,22 L22,17" Stroke="#FFC29B" StrokeThickness="1.7" StrokeLineJoin="Round"/>
+            </Canvas></Viewbox>
+          </Border>
+          <TextBlock Text="層光" FontSize="17" FontWeight="Bold" Margin="8,0,8,0" VerticalAlignment="Center"/>
+          <TextBlock Text="H2D" FontFamily="Consolas" FontSize="13" Foreground="#687A68" VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button x:Name="Tiny" Content="迷你" ToolTip="切換為透明迷你模式" FontSize="11" Margin="0,0,3,0"/>
+          <Button x:Name="Pin" ToolTip="切換視窗置頂" AutomationProperties.Name="切換視窗置頂" Width="28" Height="26" Padding="6" Background="#DFE7D9">
+            <Path Data="M3,2 L11,2 M5,3 L5,7 3,10 11,10 9,7 9,3 M7,10 L7,15" Stroke="#38533F" StrokeThickness="1.35"/>
+          </Button>
+          <Button x:Name="Min" ToolTip="最小化" AutomationProperties.Name="最小化" Width="28" Height="26" Padding="7">
+            <Path Data="M1,7 L12,7" Stroke="#536759" StrokeThickness="1.4"/>
+          </Button>
+          <Button x:Name="Exit" ToolTip="關閉" AutomationProperties.Name="關閉" Width="28" Height="26" Padding="7">
+            <Path Data="M2,2 L11,11 M11,2 L2,11" Stroke="#536759" StrokeThickness="1.3"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+      <Grid x:Name="StageArea" Background="#1F372C" Height="176" Cursor="Hand" ToolTip="點一下展開或收合列印資訊">
+        <Border x:Name="SceneHost"/>
+        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Background="#2E483B" CornerRadius="6" Margin="10,8" Padding="7,2" IsHitTestVisible="False">
+          <TextBlock x:Name="Mode" Foreground="#E0E7D8" FontSize="10" Text="動畫展示"/></Border>
+        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="9,6" Foreground="#BCCCB9" FontSize="10" Text="層高示意" IsHitTestVisible="False"/>
+      </Grid>
+      <StackPanel Margin="15,11,15,9">
+        <Grid>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Ellipse x:Name="Lamp" Width="8" Height="8" Fill="#658E66" Margin="0,0,7,0"/>
+            <TextBlock x:Name="StateText" FontWeight="Bold" FontSize="18" Text="列印中"/>
+          </StackPanel>
+          <TextBlock x:Name="PercentText" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="20" FontWeight="Bold" Text="40%"/>
+        </Grid>
+        <Grid x:Name="Meter" Height="5" Margin="0,7,0,8">
+          <Border Background="#DDE3D6" CornerRadius="3"/>
+          <Border x:Name="Fill" Background="#CE7958" HorizontalAlignment="Left" Width="0" CornerRadius="3"/>
+        </Grid>
+        <Grid>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="層數" Foreground="#687867" Margin="0,0,7,0"/>
+            <TextBlock x:Name="Layers" FontWeight="SemiBold" Text="128 / 320"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock Text="剩餘" Foreground="#687867" Margin="0,0,7,0"/>
+            <TextBlock x:Name="Eta" FontWeight="SemiBold" Text="1 小時 12 分"/>
+          </StackPanel>
+        </Grid>
+        <TextBlock x:Name="Notice" Visibility="Collapsed" TextWrapping="Wrap" Foreground="#865235" FontSize="12" Margin="0,7,0,0"/>
+        <Border x:Name="Details" Visibility="Collapsed" CornerRadius="7" Background="#E9EDE2" Margin="0,10,0,0" Padding="10,8">
+          <StackPanel>
+            <TextBlock x:Name="TaskName" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <TextBlock x:Name="Temps" Foreground="#415846" Margin="0,4,0,0" TextWrapping="Wrap" FontSize="12"/>
+            <TextBlock x:Name="Last" Foreground="#596D5B" Margin="0,3,0,0" FontSize="11"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <Border BorderThickness="0,1,0,0" BorderBrush="#D8DFD1" Padding="8,5,8,6">
+        <DockPanel>
+          <Button x:Name="More" DockPanel.Dock="Right" Content="詳情 ▾" ToolTip="展開或收合列印資訊"/>
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="Connect" Content="連接 H2D" Background="#E3E9DD" FontWeight="SemiBold"/>
+            <Button x:Name="DemoMenu" Content="展示情境 ▾" Margin="3,0,0,0"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </StackPanel>
+  </Border>
+  <StackPanel x:Name="MiniView" Visibility="Collapsed" Background="Transparent" HorizontalAlignment="Center"
+              ToolTip="點一下返回完整視窗，按住拖曳可移動" Cursor="Hand">
+    <Border x:Name="MiniHost" Height="126" Width="160"/>
+    <Border Background="#F22A4035" BorderBrush="#A8BB9F" BorderThickness="1" CornerRadius="9" Padding="9,4" Margin="4,0,4,4">
+      <TextBlock x:Name="MiniText" FontSize="11" Foreground="#F8F8EB" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="234"/>
+    </Border>
+  </StackPanel>
+  </Grid>
+</Window>
